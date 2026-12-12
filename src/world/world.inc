@@ -376,7 +376,7 @@ static BL_TLS std::vector<int32_t> lq;
 static BL_TLS int rTop = CH - 1;   // acima disso so existe ar (ceu 15)
 static inline int dimAmb();   // luz de bloco minima: Nether 7, End 10 (sem luz do ceu)
 static const int NETHER_AMB = 7;   // nivel de luz de bloco minimo no Nether (~0.27 de brilho)
-static inline int dimAmb() { return gDim == 2 ? 10 : NETHER_AMB; }
+static inline int dimAmb() { return gDim == 2 ? 4 : NETHER_AMB; }
 #if defined(__GNUC__) && !defined(__clang__)
 #pragma GCC push_options
 #pragma GCC optimize("O2")   // patchPerf.4: luz e malha sempre em O2 (o build padrao e -O1): malha 5,6 -> 2,5 ms/chunk no bench
