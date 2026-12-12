@@ -89,7 +89,7 @@ static void brewTick(); static void brewWatchPush();   // brewing.inc
 static void runWorldTick() {
     cartNetTick();   // BUG-040: roda tambem no convidado (interpola os carrinhos do host)
     if (netOn && !netHost) return;
-    ++gWorldTick; furnTick(); brewTick(); if (gWorldTick % 10 == 0) brewWatchPush(); cropRandomTick(); if (gWorldTick % 20 == 0) lavaIgniteTick(); fallTickAll(); if (!gPAnim.empty()) pAnimExpire(); rsPlatesTick(); if (!gVilEdge.empty() && (gWorldTick & 3) == 0) vilEdgeTick();
+    ++gWorldTick; furnTick(); brewTick(); if (gWorldTick % 10 == 0) brewWatchPush(); cropRandomTick(); if (gWorldTick % 20 == 0) lavaIgniteTick(); fallTickAll(); if (!gPAnim.empty()) pAnimExpire(); rsPlatesTick(); if (!gVilEdge.empty() && (gWorldTick & 3) == 0) vilEdgeTick(); fishTick();
     if (gTicks.empty()) return;
     std::vector<SchedTick> due, keep;
     for (const SchedTick& t : gTicks) (t.due <= gWorldTick ? due : keep).push_back(t);
@@ -148,5 +148,8 @@ static const struct BlockUpdateInit {
         blockHooksSetRange(XB_SAPLING, XB_SAPLING + 6, h);
         blockHooksSetRange(XB_RAIL, XB_RAIL + 4, h);
         blockHooksSetRange(XB_DUST, XB_END, h); blockHooksSetRange(XB_BANNER, XB_BANNER + 1, h); blockHooksSetRange(XB_WBANNER, XB_WBANNER + 1, h);
+        blockHooksSetRange(XB_BED, XB_BED + 1, h);   // patchSleep.1: cama - aciona lógica de sono
+        blockHooksSetRange(XB_CHEST, XB_CHEST + 18, h);   // patchChest.2: baus normais (0..2) e shulker boxes (3..18)
+        blockHooksSetRange(XB_DAY, XB_DAY + 1, h);   // patchDaylight.1: sensor de luz do dia
     }
 } blockUpdateInit;
