@@ -1,6 +1,40 @@
+# BlockLand ignore patterns
 logs/
 saves/
 crash-reports/
 dist/
 blockland
 executaveis/
+
+# Minecraft assets - these are large official files, not tracked in git
+assets/minecraft/textures/**
+assets/minecraft/sounds/**
+assets/minecraft/models/**
+assets/minecraft/blockstates/**
+assets/minecraft/recipes/**
+assets/minecraft/advancements/**
+assets/minecraft/lang/**
+assets/minecraft/loot_tables/**
+assets/minecraft/textures/particle/**
+assets/minecraft/font/**
+assets/minecraft/gui/**
+assets/minecraft/icons/**
+assets/minecraft/misc/**
+assets/minecraft/music/**
+assets/minecraft/records/**
+assets/minecraft/structures/**
+assets/minecraft/textures/effect/**
+assets/minecraft/textures/colormap/**
+assets/minecraft/textures/map/**
+assets/minecraft/textures/misc/**
+assets/minecraft/particle/**
+!assets/minecraft/version.json
+!assets/pack.mcmeta
+
+# Original BlockLand assets (kept for reference, not modified)
+assets/chisel/
+assets/creative/
+assets/resourcepacks/
+assets/skins/
+assets/ui/
+assets/pack/
