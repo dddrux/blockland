@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+// build/android.sh passa -PblAbis=arm64-v8a (ou armeabi-v7a); sem isso, compila os dois.
+def blAbi = project.findProperty('blAbis')?.toString() ?: 'arm64-v8a'
+def blAndroidGl4es = project.hasProperty('blAndroidGl4es') ? project.property('blAndroidGl4es').toString().toBoolean() : true
+
+android {
+    namespace 'com.blockland'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.blockland.game'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '1.1.0'
+
+        externalNativeBuild {
+            cmake {
+                arguments '-DANDROID_STL=c++_shared'   // BlocklandActivity carrega libc++_shared.so
+                arguments "-DBL_ANDROID_GL4ES=${blAndroidGl4es ? 'ON' : 'OFF'}"
+                abiFilters blAbi
+            }
+        }
+        ndk {
+            abiFilters blAbi
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path 'src/main/cpp/CMakeLists.txt'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    lint {
+        abortOnError false
+    }
+}
